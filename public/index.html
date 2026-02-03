@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoom Web Embed - Premium Meeting Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Zoom Meeting SDK Component View -->
+    <link type="text/css" rel="stylesheet" href="https://source.zoom.us/3.10.0/css/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="https://source.zoom.us/3.10.0/css/react-select.css" />
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Zoom <span>Embedded</span></h1>
+            <p>Seamlessly join meetings directly from your browser.</p>
+        </header>
+
+        <section class="join-card" id="join-section">
+            <div class="input-group">
+                <label for="zoom-url">Zoom Meeting or Webinar URL</label>
+                <div class="input-wrapper">
+                    <input type="text" id="zoom-url" placeholder="https://zoom.us/j/123456789..." autocomplete="off">
+                    <span class="focus-border"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="display-name">Display Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="display-name" placeholder="Enter your name" value="Guest Participant">
+                    <span class="focus-border"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="user-email">Email (Required for Webinars)</label>
+                <div class="input-wrapper">
+                    <input type="email" id="user-email" placeholder="name@example.com">
+                    <span class="focus-border"></span>
+                </div>
+            </div>
+
+            <button id="join-btn" class="primary-btn">
+                <span>Join Meeting</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="btn-icon">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Meeting Container for Client View -->
+        <!-- Note: Client view often attaches to body or zmmtg-root -->
+        <div id="zmmtg-root"></div>
+
+        <div id="status-message" class="status-message"></div>
+    </main>
+
+    <!-- Zoom Meeting SDK Client View Dependencies -->
+    <script src="https://source.zoom.us/3.10.0/lib/vendor/react.min.js"></script>
+    <script src="https://source.zoom.us/3.10.0/lib/vendor/react-dom.min.js"></script>
+    <script src="https://source.zoom.us/3.10.0/lib/vendor/redux.min.js"></script>
+    <script src="https://source.zoom.us/3.10.0/lib/vendor/redux-thunk.min.js"></script>
+    <script src="https://source.zoom.us/3.10.0/lib/vendor/lodash.min.js"></script>
+    <script src="https://source.zoom.us/3.10.0/zoom-meeting-3.10.0.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
